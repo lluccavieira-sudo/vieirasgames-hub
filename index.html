@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VieirasGames Hub — Comunidade Online & Polpito IA</title>
+  <style>
+    :root {
+      --bg-primary: #0f111a;
+      --bg-card: #1a1d2e;
+      --bg-input: #25293e;
+      --accent: #ff7b54;
+      --accent-hover: #ff9472;
+      --text-main: #f4f4f8;
+      --text-muted: #9ea4c0;
+      --border: #2e334d;
+      --banner-gradient: linear-gradient(135deg, #ffb26b, #ff7b54);
+    }
+
+    body.theme-farm {
+      --bg-primary: #101c14;
+      --bg-card: #182b1e;
+      --bg-input: #223b2a;
+      --accent: #4ade80;
+      --accent-hover: #86efac;
+      --border: #2c4c36;
+      --banner-gradient: linear-gradient(135deg, #4ade80, #16a34a);
+    }
+    body.theme-space {
+      --bg-primary: #120d24;
+      --bg-card: #1d1538;
+      --bg-input: #2a1f4f;
+      --accent: #a855f7;
+      --accent-hover: #c084fc;
+      --border: #3b2c6e;
+      --banner-gradient: linear-gradient(135deg, #c084fc, #7e22ce);
+    }
+    body.theme-water {
+      --bg-primary: #0b192c;
+      --bg-card: #132844;
+      --bg-input: #1b385e;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --border: #264d80;
+      --banner-gradient: linear-gradient(135deg, #7dd3fc, #0284c7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background 0.3s ease;
+    }
+
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .profile-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .profile-trigger:hover {
+      border-color: var(--accent);
+    }
+
+    .brand {
+      text-align: center;
+    }
+    .brand h1 {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .server-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .server-badge:hover {
+      border-color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    nav button.active, nav button:hover {
+      background: var(--accent);
+      color: #0f111a;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-title {
+      margin: 2rem 0 1rem;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: var(--bg-input);
+      color: var(--accent);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #0f111a;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--bg-input);
+    }
+
+    .spoiler-box {
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.12), rgba(168, 85, 247, 0.12));
+      border: 1px dashed var(--accent);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    .spoiler-locked {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .community-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    input, textarea, select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+    }
+    .author-avatar {
+      font-size: 1.6rem;
+      background: var(--bg-input);
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .post-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.8rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .action-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
+    }
+    .action-btn:hover {
+      color: var(--accent);
+    }
+
+    .comments-list {
+      margin-top: 0.8rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .comment-item {
+      background: var(--bg-input);
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .profile-banner {
+      background: var(--banner-gradient);
+      border-radius: 12px;
+      padding: 1.2rem;
+      color: #0f111a;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .profile-banner .big-avatar {
+      font-size: 2.5rem;
+      background: rgba(255, 255, 255, 0.85);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--text-muted);
+    }
+
+    .step-box {
+      background: var(--bg-input);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.88rem;
+    }
+    .step-box code {
+      background: #0f111a;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+
+    .polpito-fab {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--accent);
+      color: #0f111a;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      z-index: 150;
+    }
+    .polpito-chat {
+      position: fixed;
+      bottom: 5rem;
+      right: 1.5rem;
+      width: 330px;
+      max-width: calc(100vw - 2rem);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 150;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .polpito-chat.open {
+      display: flex;
+    }
+    .chat-header {
+      background: var(--accent);
+      color: #0f111a;
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .chat-messages {
+      padding: 1rem;
+      height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+    }
+    .msg-bot {
+      background: var(--bg-input);
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      align-self: flex-start;
+    }
+    .msg-user {
+      background: var(--accent);
+      color: #0f111a;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      align-self: flex-end;
+      font-weight: 600;
+    }
+    .chat-chips {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.4rem 0.8rem;
+      overflow-x: auto;
+    }
+    .chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chat-input-area {
+      display: flex;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input-area input {
+      border: none;
+      border-radius: 0;
+    }
+    .chat-input-area button {
+      background: var(--accent);
+      color: #0f111a;
+      border: none;
+      padding: 0 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="profile-trigger" onclick="openProfileModal()">
+      <span id="headerAvatar">👤</span>
+      <span id="headerUsername">Entrar / Criar Conta</span>
+    </button>
+
+    <div class="brand">
+      <h1>🚜 VieirasGames Hub</h1>
+      <p>Comunidade Online, Jogos & Polpito IA</p>
+    </div>
+
+    <button class="server-badge" onclick="openServerModal()" title="Configurar banco de dados online">
+      <span id="serverStatusDot">🟡</span>
+      <span id="serverStatusText">Conectar Nuvem</span>
+    </button>
+  </header>
+
+  <nav>
+    <button class="active" onclick="filterTab('tudo', this)">Tudo</button>
+    <button onclick="filterTab('jogos', this)">🎮 Jogos</button>
+    <button onclick="filterTab('criacoes', this)">🎨 Criações Reais</button>
+    <button onclick="filterTab('blog', this)">💬 Blog & Chat Ao Vivo</button>
+    <button onclick="filterTab('membros', this)">👥 Jogadores Cadastrados</button>
+    <button onclick="filterTab('wikis', this)">📖 Wikis & Workshop</button>
+  </nav>
+
+  <main>
+    <!-- AVISO DE CONEXÃO ONLINE -->
+    <div id="cloudBanner" class="community-box" style="border-color: var(--accent); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong>🌐 Quer que jogadores reais de outros celulares/PCs vejam as contas e posts uns dos outros?</strong>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;">
+          Conecte seu banco de dados gratuito do <strong>Firebase</strong> em 1 minuto para sincronizar jogadores reais em tempo real!
+        </p>
+      </div>
+      <button class="btn" onclick="openServerModal()">⚙️ Conectar Firebase Agora</button>
+    </div>
+
+    <!-- JOGOS -->
+    <section data-category="jogos">
+      <h2 class="section-title">📢 Jogos & Atualizações</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="badge">Super Farm Idle • Em Breve</span>
+            <h3>🧀 Prensa de Queijo, Shop & Minimapa</h3>
+            <p>A próxima atualização traz um <strong>Shop</strong> completo, <strong>Minimapa</strong> para o mundo aberto 2D e a <strong>Prensa de Queijo</strong> artesanal!</p>
+          </div>
+          <div class="btn-group">
+            <a href="#jogar-super-farm" class="btn">▶ Jogar</a>
+            <a href="#wiki-super-farm" class="btn btn-secondary">📖 Wiki</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">CraftWorld • PC & Mobile</span>
+            <h3>🌍 Mundo Minecraft Totalmente Redondo</h3>
+            <p>Pegue o Machado e a Picareta perto da base para explorar e minerar blocos em um planeta 3D redondo!</p>
+          </div>
+          <div class="btn-group">
+            <a href="#jogar-craftworld" class="btn">▶ Jogar Agora</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">Cosmic Polpitos • 3D 1ª Pessoa</span>
+            <h3>🚀 Sobrevivência em Polpostorinos</h3>
+            <p>Ex-funcionário da NASA preso sem combustível: monte sua base, minere rochas e pilote sua nave com o Polpito!</p>
+          </div>
+          <div class="btn-group">
+            <a href="#jogar-cosmic-polpitos" class="btn">▶ Jogar</a>
+            <a href="#wiki-cosmic-polpitos" class="btn btn-secondary">📖 Wiki</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRIAÇÕES REAIS -->
+    <section data-category="criacoes">
+      <h2 class="section-title">🎨 Criações dos Jogadores</h2>
+      
+      <div class="community-box">
+        <h3 style="margin-bottom: 0.8rem;">✨ Publicar sua Criação</h3>
+        <div class="form-row">
+          <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
+            <input type="text" id="creationTitle" placeholder="Nome da criação (ex: Minha Montanha-Russa no Silver Parks)" style="flex: 2;" />
+            <select id="creationGame" style="flex: 1;">
+              <option value="🎢 Planet Coaster 2">🎢 Planet Coaster 2</option>
+              <option value="🌍 CraftWorld">🌍 CraftWorld</option>
+              <option value="🚜 Super Farm Idle">🚜 Super Farm Idle</option>
+              <option value="🚀 Cosmic Polpitos">🚀 Cosmic Polpitos</option>
+            </select>
+          </div>
+          <textarea id="creationDesc" rows="2" placeholder="Descreva sua criação ou cole o código de compartilhamento / link..."></textarea>
+          <button class="btn" style="width: fit-content;" onclick="addCreation()">🚀 Publicar Criação</button>
+        </div>
+      </div>
+
+      <div id="creationsContainer"></div>
+    </section>
+
+    <!-- BLOG & CHAT AO VIVO -->
+    <section data-category="blog">
+      <h2 class="section-title">💬 Blog & Conversas da Comunidade</h2>
+      
+      <div class="community-box">
+        <div class="form-row">
+          <input type="text" id="blogTitle" placeholder="Assunto (opcional)" />
+          <textarea id="blogInput" rows="2" placeholder="Escreva uma mensagem para outros jogadores reais verem..."></textarea>
+          <button class="btn" style="width: fit-content;" onclick="addBlogPost()">📨 Enviar Mensagem</button>
+        </div>
+      </div>
+
+      <div id="blogFeed"></div>
+    </section>
+
+    <!-- JOGADORES REAIS CADASTRADOS -->
+    <section data-category="membros">
+      <h2 class="section-title">👥 Contas de Jogadores Cadastrados (<span id="membersCount">0</span>)</h2>
+      <div id="membersContainer"></div>
+    </section>
+
+    <!-- WIKIS & WORKSHOP -->
+    <section data-category="wikis">
+      <h2 class="section-title">📖 Wikis Oficiais & Workshop</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="badge">Enciclopédia Oficial</span>
+            <h3>🚜 Super Farm Idle Wiki</h3>
+            <p>Confira guias, itens, mecânicas da fazenda e novidades das próximas atualizações.</p>
+          </div>
+          <a href="#wiki-super-farm" class="btn btn-secondary">Abrir Wiki</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">Enciclopédia Oficial</span>
+            <h3>🐙 Cosmic Polpitos Wiki</h3>
+            <p>Descubra detalhes da história em Polpostorinos, recursos, nave e personagens.</p>
+          </div>
+          <a href="#wiki-cosmic-polpitos" class="btn btn-secondary">Abrir Wiki</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">VieirasCom • Criações Oficiais</span>
+            <h3>🎡 Parques Temáticos & Blueprints</h3>
+            <p>Explore minhas criações no Workshop oficial de Planet Coaster 2, incluindo <strong>Silver Parks</strong>, <strong>Holywoods</strong> e <strong>Umiversal</strong>!</p>
+          </div>
+          <a href="#workshop-planet-coaster" class="btn">🎡 Acessar Workshop</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPOILER EXCLUSIVO -->
+    <section class="spoiler-box" data-category="jogos">
+      <h3>🔒 Spoiler Exclusivo (Membros Logados)</h3>
+      <div id="spoilerContent" class="spoiler-locked" style="margin-top: 0.7rem;">
+        <h4>🏭 O Futuro do Super Farm Idle: Mini Fábricas!</h4>
+        <p>Depois da Prensa de Queijo, a história do jogo vai evoluir para a era das <strong>Mini Fábricas</strong>! Você poderá automatizar a coleta de leite e ovos, conectar esteiras e criar linhas de produção completas na fazenda!</p>
+      </div>
+      <p id="spoilerHint" style="margin-top: 0.7rem; font-size: 0.85rem; color: var(--accent);">
+        ↖ Crie sua conta no botão superior esquerdo para desbloquear e aparecer na lista de jogadores!
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Criado por <strong>VieirasGames</strong> • gd.games • Planet Coaster 2 Workshop • Comunidade Real
+  </footer>
+
+  <!-- MODAL DE PERFIL -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeProfileModal()">×</button>
+      <h3 id="modalTitle" style="margin-bottom: 1rem;">👤 Minha Conta de Jogador</h3>
+
+      <div class="profile-banner" id="modalBanner">
+        <div class="big-avatar" id="previewAvatar">🐙</div>
+        <div>
+          <strong id="previewName" style="font-size: 1.15rem;">Novo Jogador</strong>
+          <div id="previewHandle" style="font-size: 0.85rem; opacity: 0.85;">@jogador</div>
+          <div id="previewTitle" style="font-size: 0.8rem; font-weight: 700; margin-top: 0.2rem;">🚀 Explorador de Polpostorinos</div>
+        </div>
+      </div>
+
+      <p id="previewBio" style="font-style: italic; color: var(--text-muted); margin-bottom: 1rem;">
+        "Explorando os jogos da VieirasGames!"
+      </p>
+
+      <div id="editProfileForm" class="form-row">
+        <label style="font-size: 0.85rem;">Seu Nome / Nickname</label>
+        <input type="text" id="inputName" placeholder="Ex: VieirasGames ou seu nick" />
+
+        <label style="font-size: 0.85rem;">Avatar</label>
+        <select id="inputAvatar">
+          <option value="🐙">🐙 Polpito (Cosmic Polpitos)</option>
+          <option value="🚜">🚜 Trator (Super Farm Idle)</option>
+          <option value="🧀">🧀 Queijo Artesanal</option>
+          <option value="🌍">🌍 Planeta Redondo (CraftWorld)</option>
+          <option value="🎢">🎢 Montanha-Russa (VieirasCom)</option>
+          <option value="👨‍🚀">👨‍🚀 Astronauta da NASA</option>
+        </select>
+
+        <label style="font-size: 0.85rem;">Título / Insígnia</label>
+        <select id="inputTitle">
+          <option value="🚀 Explorador de Polpostorinos">🚀 Explorador de Polpostorinos</option>
+          <option value="🧀 Mestre da Prensa de Queijo">🧀 Mestre da Prensa de Queijo</option>
+          <option value="🏭 Construtor de Mini Fábricas">🏭 Construtor de Mini Fábricas</option>
+          <option value="⛏ Minerador do Mundo Redondo">⛏ Minerador do Mundo Redondo</option>
+          <option value="🎡 Gerente de Parque VIP">🎡 Gerente de Parque VIP</option>
+        </select>
+
+        <label style="font-size: 0.85rem;">Jogo Favorito</label>
+        <select id="inputFavGame">
+          <option value="🚜 Super Farm Idle">🚜 Super Farm Idle</option>
+          <option value="🌍 CraftWorld">🌍 CraftWorld</option>
+          <option value="🚀 Cosmic Polpitos">🚀 Cosmic Polpitos</option>
+          <option value="🎢 Planet Coaster 2">🎢 Planet Coaster 2</option>
+        </select>
+
+        <label style="font-size: 0.85rem;">Tema Visual</label>
+        <select id="inputTheme" onchange="changeTheme(this.value)">
+          <option value="default">🌌 Padrão VieirasGames</option>
+          <option value="theme-farm">🌾 Fazenda Verde</option>
+          <option value="theme-space">🛸 Espaço Roxo</option>
+          <option value="theme-water">🎢 Parque Aquático</option>
+        </select>
+
+        <label style="font-size: 0.85rem;">Frase / Bio</label>
+        <textarea id="inputBio" rows="2" placeholder="Fale sobre você ou seus recordes nos jogos..."></textarea>
+
+        <div class="btn-group" style="margin-top: 0.5rem;">
+          <button class="btn" onclick="saveProfile()">💾 Salvar Conta & Entrar</button>
+          <button class="btn btn-secondary" onclick="logoutProfile()">🚪 Sair</button>
+        </div>
+      </div>
+
+      <div id="otherProfileActions" class="hidden">
+        <div id="otherProfileCreations" style="margin-bottom: 1rem;"></div>
+        <button class="btn" onclick="mentionUserInChat()">💬 Mandar Mensagem no Blog</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIGURAÇÃO DO FIREBASE (JOGADORES REAIS) -->
+  <div class="modal-overlay" id="serverModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeServerModal()">×</button>
+      <h3 style="margin-bottom: 0.8rem;">🌐 Conectar Jogadores Reais (Firebase)</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Sem um servidor, cada pessoa vê apenas os próprios dados no navegador. Para que <strong>jogadores reais</strong> vejam uns aos outros em tempo real, siga estes 3 passos grátis:
+      </p>
+
+      <div class="step-box">
+        <strong>1.</strong> Acesse <strong>console.firebase.google.com</strong> e crie um projeto gratuito.
+      </div>
+      <div class="step-box">
+        <strong>2.</strong> No menu lateral, clique em <strong>Criação → Realtime Database</strong> → <strong>Criar banco de dados</strong> (inicie no <strong>Modo de Teste</strong>).
+      </div>
+      <div class="step-box">
+        <strong>3.</strong> Copie a <strong>URL do seu banco</strong> (parecida com <code>https://seu-projeto-default-rtdb.firebaseio.com</code>) e cole abaixo:
+      </div>
+
+      <div class="form-row">
+        <input type="text" id="firebaseUrlInput" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" />
+        <div class="btn-group">
+          <button class="btn" onclick="saveFirebaseUrl()">🔗 Conectar Banco Online</button>
+          <button class="btn btn-secondary" onclick="disconnectFirebase()">Desconectar (Modo Local)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLPITO IA -->
+  <button class="polpito-fab" onclick="toggleChat()">🐙 Polpito IA</button>
+
+  <div class="polpito-chat" id="polpitoChat">
+    <div class="chat-header">
+      <span>🐙 Polpito IA • Assistente</span>
+      <span style="cursor: pointer;" onclick="toggleChat()">×</span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg-bot">
+        Bloop-bloop! 🐙 Sem bots por aqui — só jogadores reais! Crie sua conta no topo para aparecer na lista de membros ou conecte o Firebase para jogar online com todo mundo!
+      </div>
+    </div>
+    <div class="chat-chips">
+      <button class="chip" onclick="askPolpito('Como conectar jogadores reais?')">🌐 Jogadores Reais</button>
+      <button class="chip" onclick="askPolpito('Prensa de Queijo')">🧀 Prensa de Queijo</button>
+      <button class="chip" onclick="askPolpito('CraftWorld')">🌍 CraftWorld</button>
+      <button class="chip" onclick="askPolpito('Cosmic Polpitos')">🚀 Cosmic Polpitos</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Pergunte ao Polpito..." onkeypress="if(event.key==='Enter') sendChat()" />
+      <button onclick="sendChat()">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    // Estado local do usuário logado neste dispositivo
+    let currentUser = JSON.parse(localStorage.getItem('vg_real_user')) || {
+      id: 'user_' + Math.random().toString(36).substring(2, 9),
+      loggedIn: false,
+      name: '',
+      handle: '',
+      avatar: '🐙',
+      title: '🚀 Explorador de Polpostorinos',
+      favGame: '🚜 Super Farm Idle',
+      bio: 'Explorando os jogos da VieirasGames!',
+      theme: 'default'
+    };
+
+    // URL do Firebase Realtime Database (se configurada)
+    let firebaseUrl = localStorage.getItem('vg_firebase_url') || '';
+
+    // Listas reais (zero bots pré-fabricados)
+    let members = JSON.parse(localStorage.getItem('vg_real_members')) || [];
+    let creations = JSON.parse(localStorage.getItem('vg_real_creations')) || [];
+    let blogPosts = JSON.parse(localStorage.getItem('vg_real_posts')) || [];
+
+    let viewingUserHandle = null;
+    let syncInterval = null;
+
+    function init() {
+      applyUserUI();
+      updateServerBadge();
+      if (firebaseUrl) {
+        syncFromCloud();
+        syncInterval = setInterval(syncFromCloud, 4000); // Atualiza a cada 4 segundos
+      } else {
+        renderAll();
+      }
+    }
+
+    function updateServerBadge() {
+      const dot = document.getElementById('serverStatusDot');
+      const text = document.getElementById('serverStatusText');
+      const banner = document.getElementById('cloudBanner');
+
+      if (firebaseUrl) {
+        dot.textContent = '🟢';
+        text.textContent = 'Online (Firebase)';
+        banner.classList.add('hidden');
+      } else {
+        dot.textContent = '🟡';
+        text.textContent = 'Modo Local (Conectar)';
+        banner.classList.remove('hidden');
+      }
+    }
+
+    // Sincronização com Firebase REST API (não precisa de SDK externo)
+    async function syncFromCloud() {
+      if (!firebaseUrl) return;
+      try {
+        const cleanUrl = firebaseUrl.replace(/\/$/, '');
+        const res = await fetch(`${cleanUrl}/vieirasgames_hub.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data) {
+          members = data.members ? Object.values(data.members) : [];
+          creations = data.creations ? Object.values(data.creations).reverse() : [];
+          blogPosts = data.posts ? Object.values(data.posts).reverse() : [];
+        }
+        renderAll();
+      } catch (e) {
+        console.error('Erro ao sincronizar com Firebase:', e);
+      }
+    }
+
+    async function pushToCloud(path, payload, method = 'POST') {
+      if (!firebaseUrl) return;
+      try {
+        const cleanUrl = firebaseUrl.replace(/\/$/, '');
+        await fetch(`${cleanUrl}/vieirasgames_hub/${path}.json`, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        await syncFromCloud();
+      } catch (e) {
+        alert('Erro ao salvar no Firebase. Verifique se a URL está correta e em Modo de Teste.');
+      }
+    }
+
+    function renderAll() {
+      renderMembers();
+      renderCreations();
+      renderBlog();
+    }
+
+    function applyUserUI() {
+      if (currentUser.theme && currentUser.theme !== 'default') {
+        document.body.className = currentUser.theme;
+      } else {
+        document.body.className = '';
+      }
+
+      if (currentUser.loggedIn && currentUser.name) {
+        document.getElementById('headerAvatar').textContent = currentUser.avatar;
+        document.getElementById('headerUsername').textContent = currentUser.name;
+        document.getElementById('spoilerContent').classList.remove('spoiler-locked');
+        document.getElementById('spoilerHint').textContent = '✅ Desbloqueado! Sua conta já está visível na aba Jogadores Cadastrados.';
+      } else {
+        document.getElementById('headerAvatar').textContent = '👤';
+        document.getElementById('headerUsername').textContent = 'Entrar / Criar Conta';
+        document.getElementById('spoilerContent').classList.add('spoiler-locked');
+      }
+    }
+
+    function requireLogin() {
+      if (!currentUser.loggedIn || !currentUser.name) {
+        alert('Crie sua conta primeiro clicando em "Entrar / Criar Conta" no canto superior esquerdo!');
+        openProfileModal();
+        return false;
+      }
+      return true;
+    }
+
+    // Renderizar Jogadores Cadastrados
+    function renderMembers() {
+      const container = document.getElementById('membersContainer');
+      document.getElementById('membersCount').textContent = members.length;
+
+      if (members.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum jogador cadastrado ainda</h3>
+            <p style="margin: 0.5rem 0 1rem;">Seja o primeiro jogador real a criar uma conta neste hub!</p>
+            <button class="btn" onclick="openProfileModal()">👤 Criar Minha Conta Agora</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid">` + members.map(m => `
+        <div class="card">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.8rem;">
+              <div class="author-avatar">${m.avatar}</div>
+              <div>
+                <h3 style="margin:0;">${escapeHtml(m.name)}</h3>
+                <small style="color:var(--accent);">${escapeHtml(m.handle)}</small>
+              </div>
+            </div>
+            <span class="badge">${escapeHtml(m.title)}</span>
+            <p>"${escapeHtml(m.bio)}"</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <small style="color:var(--text-muted);">Favorito: ${escapeHtml(m.favGame || 'Todos')}</small>
+            <button class="btn btn-secondary" onclick="viewOtherProfile('${escapeHtml(m.handle)}')">👁 Ver Conta</button>
+          </div>
+        </div>
+      `).join('') + `</div>`;
+    }
+
+    // Renderizar Criações
+    function renderCreations() {
+      const container = document.getElementById('creationsContainer');
+
+      if (creations.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhuma criação publicada ainda</h3>
+            <p>Publique sua construção do Planet Coaster 2, CraftWorld ou Super Farm Idle acima!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid">` + creations.map((c, index) => `
+        <div class="card">
+          <div>
+            <span class="badge">${escapeHtml(c.game)}</span>
+            <h3>${escapeHtml(c.title)}</h3>
+            <p>${escapeHtml(c.desc)}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:0.8rem;">
+            <div class="author-info" onclick="viewOtherProfile('${escapeHtml(c.handle)}')">
+              <span>${c.avatar}</span>
+              <small><strong>${escapeHtml(c.author)}</strong></small>
+            </div>
+            <button class="action-btn" onclick="likeCreation('${c.id || index}')">❤️ ${c.likes || 0}</button>
+          </div>
+        </div>
+      `).join('') + `</div>`;
+    }
+
+    async function addCreation() {
+      if (!requireLogin()) return;
+
+      const title = document.getElementById('creationTitle').value.trim();
+      const game = document.getElementById('creationGame').value;
+      const desc = document.getElementById('creationDesc').value.trim();
+
+      if (!title || !desc) {
+        alert('Preencha o título e a descrição da sua criação!');
+        return;
+      }
+
+      const newCreation = {
+        id: 'cr_' + Date.now(),
+        author: currentUser.name,
+        handle: currentUser.handle,
+        avatar: currentUser.avatar,
+        game,
+        title,
+        desc,
+        likes: 1,
+        createdAt: new Date().toLocaleString('pt-BR')
+      };
+
+      document.getElementById('creationTitle').value = '';
+      document.getElementById('creationDesc').value = '';
+
+      if (firebaseUrl) {
+        await pushToCloud(`creations/${newCreation.id}`, newCreation, 'PUT');
+      } else {
+        creations.unshift(newCreation);
+        localStorage.setItem('vg_real_creations', JSON.stringify(creations));
+        renderCreations();
+      }
+    }
+
+    async function likeCreation(id) {
+      const item = creations.find(c => c.id === id);
+      if (!item) return;
+      item.likes = (item.likes || 0) + 1;
+
+      if (firebaseUrl) {
+        await pushToCloud(`creations/${item.id}/likes`, item.likes, 'PUT');
+      } else {
+        localStorage.setItem('vg_real_creations', JSON.stringify(creations));
+        renderCreations();
+      }
+    }
+
+    // Renderizar Blog
+    function renderBlog() {
+      const feed = document.getElementById('blogFeed');
+
+      if (blogPosts.length === 0) {
+        feed.innerHTML = `
+          <div class="empty-state">
+            <h3>O mural está vazio</h3>
+            <p>Escreva a primeira mensagem acima para iniciar a conversa com a comunidade!</p>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = blogPosts.map((p, index) => {
+        const commentsArray = p.comments ? Object.values(p.comments) : [];
+        const commentsHtml = commentsArray.map(c => `
+          <div class="comment-item"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>
+        `).join('');
+
+        const postKey = p.id || index;
+
+        return `
+          <div class="post-card">
+            <div class="post-header">
+              <div class="author-info" onclick="viewOtherProfile('${escapeHtml(p.handle)}')">
+                <div class="author-avatar">${p.avatar}</div>
+                <div>
+                  <strong>${escapeHtml(p.author)}</strong> <small style="color:var(--accent);">${escapeHtml(p.handle)}</small>
+                  <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(p.time)}</div>
+                </div>
+              </div>
+            </div>
+            ${p.title ? `<h4 style="margin-bottom:0.35rem;">${escapeHtml(p.title)}</h4>` : ''}
+            <p>${escapeHtml(p.text)}</p>
+            <div class="post-actions">
+              <button class="action-btn" onclick="likePost('${postKey}')">❤️ Curtir (${p.likes || 0})</button>
+              <button class="action-btn" onclick="toggleCommentBox('${postKey}')">💬 Responder (${commentsArray.length})</button>
+            </div>
+            <div class="comments-list">
+              ${commentsHtml}
+              <div id="comment-box-${postKey}" class="hidden" style="display:flex; gap:0.4rem; margin-top:0.4rem;">
+                <input type="text" id="comment-input-${postKey}" placeholder="Escreva sua resposta..." />
+                <button class="btn" onclick="addComment('${postKey}')">Enviar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function addBlogPost() {
+      if (!requireLogin()) return;
+
+      const title = document.getElementById('blogTitle').value.trim();
+      const text = document.getElementById('blogInput').value.trim();
+      if (!text) return;
+
+      const newPost = {
+        id: 'post_' + Date.now(),
+        author: currentUser.name,
+        handle: currentUser.handle,
+        avatar: currentUser.avatar,
+        time: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+        title,
+        text,
+        likes: 1,
+        comments: {}
+      };
+
+      document.getElementById('blogTitle').value = '';
+      document.getElementById('blogInput').value = '';
+
+      if (firebaseUrl) {
+        await pushToCloud(`posts/${newPost.id}`, newPost, 'PUT');
+      } else {
+        blogPosts.unshift(newPost);
+        localStorage.setItem('vg_real_posts', JSON.stringify(blogPosts));
+        renderBlog();
+      }
+    }
+
+    function toggleCommentBox(postKey) {
+      const box = document.getElementById(`comment-box-${postKey}`);
+      box.classList.toggle('hidden');
+    }
+
+    async function addComment(postKey) {
+      if (!requireLogin()) return;
+
+      const input = document.getElementById(`comment-input-${postKey}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const commentObj = {
+        id: 'c_' + Date.now(),
+        author: currentUser.name,
+        text
+      };
+
+      if (firebaseUrl) {
+        await pushToCloud(`posts/${postKey}/comments/${commentObj.id}`, commentObj, 'PUT');
+      } else {
+        const post = blogPosts.find(p => p.id === postKey);
+        if (post) {
+          if (!post.comments) post.comments = {};
+          post.comments[commentObj.id] = commentObj;
+          localStorage.setItem('vg_real_posts', JSON.stringify(blogPosts));
+          renderBlog();
+        }
+      }
+    }
+
+    async function likePost(postKey) {
+      const post = blogPosts.find(p => p.id === postKey);
+      if (!post) return;
+      post.likes = (post.likes || 0) + 1;
+
+      if (firebaseUrl) {
+        await pushToCloud(`posts/${post.id}/likes`, post.likes, 'PUT');
+      } else {
+        localStorage.setItem('vg_real_posts', JSON.stringify(blogPosts));
+        renderBlog();
+      }
+    }
+
+    // Perfil
+    function openProfileModal() {
+      viewingUserHandle = null;
+      document.getElementById('modalTitle').textContent = '👤 Minha Conta de Jogador';
+      document.getElementById('editProfileForm').classList.remove('hidden');
+      document.getElementById('otherProfileActions').classList.add('hidden');
+
+      document.getElementById('inputName').value = currentUser.name || '';
+      document.getElementById('inputAvatar').value = currentUser.avatar || '🐙';
+      document.getElementById('inputTitle').value = currentUser.title || '🚀 Explorador de Polpostorinos';
+      document.getElementById('inputFavGame').value = currentUser.favGame || '🚜 Super Farm Idle';
+      document.getElementById('inputTheme').value = currentUser.theme || 'default';
+      document.getElementById('inputBio').value = currentUser.bio || '';
+
+      updatePreview(
+        currentUser.name || 'Novo Jogador',
+        currentUser.handle || '@jogador',
+        currentUser.avatar,
+        currentUser.title,
+        currentUser.bio
+      );
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function viewOtherProfile(handle) {
+      if (handle === currentUser.handle) {
+        openProfileModal();
+        return;
+      }
+      const member = members.find(m => m.handle === handle);
+      if (!member) return;
+
+      viewingUserHandle = handle;
+      document.getElementById('modalTitle').textContent = `👤 Perfil de ${member.name}`;
+      document.getElementById('editProfileForm').classList.add('hidden');
+      document.getElementById('otherProfileActions').classList.remove('hidden');
+
+      const userCreations = creations.filter(c => c.handle === handle);
+      document.getElementById('otherProfileCreations').innerHTML = `
+        <h4 style="margin-bottom:0.5rem;">🎨 Criações de ${escapeHtml(member.name)} (${userCreations.length})</h4>
+        ${userCreations.length ? userCreations.map(c => `
+          <div style="background:var(--bg-input); padding:0.6rem 0.8rem; border-radius:8px; margin-bottom:0.4rem;">
+            <strong>${escapeHtml(c.title)}</strong> <small style="color:var(--accent);">(${escapeHtml(c.game)})</small>
+            <div style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(c.desc)}</div>
+          </div>
+        `).join('') : '<p style="font-size:0.85rem; color:var(--text-muted);">Nenhuma criação publicada ainda.</p>'}
+      `;
+
+      updatePreview(member.name, member.handle, member.avatar, member.title, member.bio);
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function updatePreview(name, handle, avatar, title, bio) {
+      document.getElementById('previewName').textContent = name;
+      document.getElementById('previewHandle').textContent = handle;
+      document.getElementById('previewAvatar').textContent = avatar;
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewBio').textContent = `"${bio}"`;
+    }
+
+    function mentionUserInChat() {
+      closeProfileModal();
+      filterTab('blog', document.querySelectorAll('nav button')[3]);
+      const input = document.getElementById('blogInput');
+      input.value = `${viewingUserHandle} `;
+      input.focus();
+    }
+
+    async function saveProfile() {
+      const name = document.getElementById('inputName').value.trim();
+      if (!name) {
+        alert('Digite seu nome ou nickname para criar a conta!');
+        return;
+      }
+
+      const cleanHandle = '@' + name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '_');
+
+      currentUser = {
+        id: currentUser.id || 'user_' + Date.now(),
+        loggedIn: true,
+        name,
+        handle: cleanHandle,
+        avatar: document.getElementById('inputAvatar').value,
+        title: document.getElementById('inputTitle').value,
+        favGame: document.getElementById('inputFavGame').value,
+        theme: document.getElementById('inputTheme').value,
+        bio: document.getElementById('inputBio').value.trim() || 'Jogando no VieirasGames Hub!'
+      };
+
+      localStorage.setItem('vg_real_user', JSON.stringify(currentUser));
+      applyUserUI();
+      closeProfileModal();
+
+      if (firebaseUrl) {
+        await pushToCloud(`members/${currentUser.id}`, currentUser, 'PUT');
+      } else {
+        const idx = members.findIndex(m => m.id === currentUser.id);
+        if (idx >= 0) members[idx] = currentUser;
+        else members.unshift(currentUser);
+        localStorage.setItem('vg_real_members', JSON.stringify(members));
+        renderMembers();
+      }
+    }
+
+    function logoutProfile() {
+      currentUser.loggedIn = false;
+      localStorage.setItem('vg_real_user', JSON.stringify(currentUser));
+      applyUserUI();
+      closeProfileModal();
+    }
+
+    function changeTheme(theme) {
+      document.body.className = theme === 'default' ? '' : theme;
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('open');
+    }
+
+    // Configuração Firebase
+    function openServerModal() {
+      document.getElementById('firebaseUrlInput').value = firebaseUrl;
+      document.getElementById('serverModal').classList.add('open');
+    }
+
+    function closeServerModal() {
+      document.getElementById('serverModal').classList.remove('open');
+    }
+
+    async function saveFirebaseUrl() {
+      const url = document.getElementById('firebaseUrlInput').value.trim();
+      if (!url.startsWith('https://')) {
+        alert('Cole uma URL válida começando com https://');
+        return;
+      }
+      firebaseUrl = url;
+      localStorage.setItem('vg_firebase_url', firebaseUrl);
+      updateServerBadge();
+      closeServerModal();
+
+      // Se o usuário já estiver logado, envia o perfil dele para a nuvem
+      if (currentUser.loggedIn && currentUser.name) {
+        await pushToCloud(`members/${currentUser.id}`, currentUser, 'PUT');
+      }
+      await syncFromCloud();
+      if (!syncInterval) {
+        syncInterval = setInterval(syncFromCloud, 4000);
+      }
+    }
+
+    function disconnectFirebase() {
+      firebaseUrl = '';
+      localStorage.removeItem('vg_firebase_url');
+      if (syncInterval) clearInterval(syncInterval);
+      updateServerBadge();
+      closeServerModal();
+      members = JSON.parse(localStorage.getItem('vg_real_members')) || [];
+      creations = JSON.parse(localStorage.getItem('vg_real_creations')) || [];
+      blogPosts = JSON.parse(localStorage.getItem('vg_real_posts')) || [];
+      renderAll();
+    }
+
+    function filterTab(category, btn) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('main section').forEach(sec => {
+        if (category === 'tudo' || sec.dataset.category === category) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    function toggleChat() {
+      document.getElementById('polpitoChat').classList.toggle('open');
+    }
+
+    function askPolpito(topic) {
+      addMessage(topic, 'user');
+      let reply = 'Bloop-bloop! 🐙 Crie sua conta no topo da página para aparecer na lista de jogadores reais!';
+      if (topic.includes('reais') || topic.includes('Firebase')) {
+        reply = '🌐 Clique no botão "Modo Local (Conectar)" no canto superior direito e cole a URL do seu Firebase Realtime Database. Assim, qualquer jogador que abrir o site verá as contas e mensagens uns dos outros ao vivo!';
+      }
+      if (topic.includes('Queijo')) reply = '🧀 A Prensa de Queijo chega na próxima atualização de Super Farm Idle junto com o Minimapa e o Shop!';
+      if (topic.includes('CraftWorld')) reply = '🌍 No CraftWorld, pegue o Machado e a Picareta perto da base para minerar o planeta redondo!';
+      if (topic.includes('Cosmic')) reply = '🚀 Em Polpostorinos, colete recursos para abastecer sua nave e sobreviver com o Polpito!';
+      setTimeout(() => addMessage(reply, 'bot'), 300);
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      askPolpito(text);
+    }
+
+    function addMessage(text, sender) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = sender === 'user' ? 'msg-user' : 'msg-bot';
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
